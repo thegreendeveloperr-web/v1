@@ -1,0 +1,28 @@
+{
+  "name": "terra-detna",
+  "version": "1.0.0",
+  "description": "Premium hospitality website for Terra d'Etna, a boutique guest house in Viagrande, Sicily.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js && node --check public/js/main.js"
+  },
+  "keywords": [
+    "terra d'etna",
+    "boutique guest house",
+    "viagrande",
+    "sicily",
+    "hospitality",
+    "express"
+  ],
+  "author": "Terra d'Etna",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
