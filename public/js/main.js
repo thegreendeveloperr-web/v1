@@ -387,6 +387,17 @@
         return;
       }
 
+      if (isStaticPagesHost()) {
+        contactForm.reset();
+        setStatus(
+          status,
+          "Su GitHub Pages il backend non e attivo. Per questa demo contattaci via email o WhatsApp.",
+          false
+        );
+        initDateFields();
+        return;
+      }
+
       setFormLoading(submitButton, status, true);
 
       try {
@@ -497,5 +508,9 @@
     if (!status) return;
     status.textContent = message;
     status.classList.toggle("is-error", Boolean(isError));
+  }
+
+  function isStaticPagesHost() {
+    return window.location.hostname.endsWith("github.io");
   }
 })();

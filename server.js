@@ -5,6 +5,7 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === "production";
 const contactAttempts = new Map();
+const publicDir = path.join(__dirname, "public");
 
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
@@ -37,7 +38,20 @@ app.use((req, res, next) => {
 });
 
 app.use(
-  express.static(path.join(__dirname, "public"), {
+  express.static(publicDir, {
+    etag: true,
+    maxAge: isProduction ? "7d" : 0,
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith(".html")) {
+        res.setHeader("Cache-Control", "no-store");
+      }
+    }
+  })
+);
+
+app.use(
+  "/public",
+  express.static(publicDir, {
     etag: true,
     maxAge: isProduction ? "7d" : 0,
     setHeaders: (res, filePath) => {
